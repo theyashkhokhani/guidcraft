@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GUID Generator &amp; Random 12-Digit Number Generator Online</title>
+<meta name="description" content="Generate GUIDs (UUID v4 and v7) and random 12-digit numbers online for free. Bulk up to 500, unique values, copy with one key press. Runs in your browser.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GUID Generator &amp; Random 12-Digit Number Generator Online">
+<meta property="og:description" content="Generate GUIDs (UUID v4 and v7) and random 12-digit numbers online for free. Bulk up to 500, unique values, copy with one key press. Runs in your browser.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GUID Generator &amp; Random 12-Digit Number Generator Online">
+<meta name="twitter:description" content="Generate GUIDs (UUID v4 and v7) and random 12-digit numbers online for free. Bulk up to 500, unique values, copy with one key press. Runs in your browser.">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "GUID & 12-Digit Number Generator", "description": "Generate GUIDs (UUID v4 and v7) and random 12-digit numbers online for free. Bulk up to 500, unique values, copy with one key press. Runs in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires a modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["UUID v4 and v7", "Random 12-digit numbers", "Bulk generation up to 500", "Unique values and sorting", "Keyboard shortcuts", "Generated locally in the browser"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between a GUID and a UUID?", "acceptedAnswer": {"@type": "Answer", "text": "In practice they are the same thing. GUID is the name Microsoft uses, and UUID is the name used by the standard (RFC 9562, which replaced RFC 4122). Both are 128-bit identifiers written as 32 hexadecimal digits. In .NET, Guid.NewGuid() creates a random version 4 value."}}, {"@type": "Question", "name": "Is a version 4 GUID really unique?", "acceptedAnswer": {"@type": "Answer", "text": "It is not mathematically guaranteed, but a collision is extremely unlikely. A v4 value has 122 random bits, about 5.3 x 10^36 possible values. You would need to generate roughly 2.7 quintillion of them before the chance of any duplicate reaches 50 percent, as long as they come from a cryptographically secure random source."}}, {"@type": "Question", "name": "Can I use a UUID as a password, token or API secret?", "acceptedAnswer": {"@type": "Answer", "text": "No. A UUID is an identifier, not a secret. Being unique and being unguessable are different properties, and not every UUID version is random. Use a purpose-built secure token generator for passwords, session tokens, reset links and API keys."}}, {"@type": "Question", "name": "Should I choose UUID v4 or v7?", "acceptedAnswer": {"@type": "Answer", "text": "Choose v4 when you want a plain random identifier that reveals nothing about when it was created. Choose v7 when you want values that sort by creation time, which helps database index locality on large, write-heavy tables."}}, {"@type": "Question", "name": "How many GUIDs can I generate at once?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 500 per click. You can choose v4 or v7, uppercase or lowercase, with or without hyphens, and with or without braces. Your choices are remembered in your browser."}}, {"@type": "Question", "name": "Does this generator store or send my GUIDs?", "acceptedAnswer": {"@type": "Answer", "text": "No. GUIDs are created in your browser with the Web Crypto API, and nothing is uploaded or saved on a server."}}, {"@type": "Question", "name": "How do I copy a GUID without using the mouse?", "acceptedAnswer": {"@type": "Answer", "text": "Press Enter to generate a new batch and copy the first GUID, then paste it where you need it. Press 1 to 9 to copy the matching row, A to copy them all, and U, H or B to toggle uppercase, hyphens and braces."}}, {"@type": "Question", "name": "Are the random 12-digit numbers always exactly 12 digits long?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. By default the first digit is 1 to 9, so every number has exactly 12 digits. Turn on Allow leading zero to draw from the full range 000000000000 to 999999999999, in which case some numbers start with 0."}}, {"@type": "Question", "name": "Are the 12-digit numbers truly random?", "acceptedAnswer": {"@type": "Answer", "text": "They come from the browser's cryptographically secure Web Crypto generator. Values are picked with rejection sampling, so every number in the range is equally likely and no digit is favoured."}}, {"@type": "Question", "name": "Can I use these 12-digit numbers as real UTR or transaction numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are random test data. They carry no bank code, date or check digit, so they will not match the structure some banks use for real references, and they should only be used in test or sandbox environments."}}]}]</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f9;--card:#fff;--ink:#1f1b2b;--mute:#6b6579;--line:#e0dbe9;--acc:#6a45c9;--off:#eeeaf4;--ok:#1b7f5c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121c;--card:#1e1a28;--ink:#ebe7f3;--mute:#9a93aa;--line:#322c42;--acc:#b69cff;--off:#272136;--ok:#59d1a3}}
+:root[data-theme="dark"]{--bg:#15121c;--card:#1e1a28;--ink:#ebe7f3;--mute:#9a93aa;--line:#322c42;--acc:#b69cff;--off:#272136;--ok:#59d1a3;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;overflow-y:auto;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.4}
+main{height:100%;max-width:900px;margin:0 auto}
+.app{height:100%;padding:12px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ttl{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0;font-size:13px}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#theme{padding:5px;line-height:0;color:var(--mute);background:transparent;border-color:transparent;flex:none}
+#theme:hover{color:var(--acc);border-color:var(--line)}
+.layout{flex:0 1 auto;min-height:0;display:grid;grid-template-columns:360px minmax(0,1fr);gap:10px}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto}
+.status{padding:7px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat span{color:var(--mute);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow.wide{grid-template-columns:1fr}
+.sl b{display:block;font-size:14px}.sl b .kb{margin-left:8px}
+.sl span{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;border-radius:0;background:transparent;padding:5px 12px}
+.seg button:hover{background:var(--off)}
+.seg button.on,.seg button.on:hover{background:var(--acc);color:var(--card)}
+.mp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.mp button{border:0;border-radius:0;background:transparent;padding:5px 11px}
+.mp button:hover{background:var(--off)}
+.mp input{width:56px;border:0;border-radius:0;padding:5px 0;text-align:center;font-variant-numeric:tabular-nums;background:transparent;-moz-appearance:textfield}
+.mp input::-webkit-outer-spin-button,.mp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.chk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.chk label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;width:18px;height:18px;padding:0;margin:0;border:1.5px solid var(--mute);border-radius:5px;background:var(--bg);cursor:pointer}
+input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+input[type=checkbox]:checked::after{content:"";width:5px;height:9px;border:solid var(--card);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.sfoot{padding:10px 0;border-top:1px solid var(--line)}
+button.primary{width:100%;background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600;padding:8px 12px}
+button.primary:hover{opacity:.9}
+.res{position:relative;min-height:0;padding:0}
+.res-in{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex:none}
+.tog b{font-size:14px}
+.tog button,.hrow button{padding:2px 9px;font-size:13px}
+#out{flex:1;min-height:0;overflow-y:auto;padding:0 12px}
+#out,.side{scrollbar-gutter:auto}
+#out::-webkit-scrollbar,.side::-webkit-scrollbar{width:12px;height:12px}
+#out::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
+#out::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mute) 40%,var(--card));border-radius:8px;border:3px solid transparent;background-clip:padding-box}
+#out::-webkit-scrollbar-thumb:hover,.side::-webkit-scrollbar-thumb:hover{background:var(--acc);background-clip:padding-box;border:3px solid transparent}
+@supports not selector(::-webkit-scrollbar){#out,.side{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 40%,var(--card)) transparent}}
+.fade{position:absolute;left:0;right:12px;bottom:0;height:44px;pointer-events:none;opacity:0;transition:opacity .2s;border-radius:0 0 0 9px;background:linear-gradient(to bottom,color-mix(in srgb,var(--card) 0%,transparent),var(--card))}
+.fade.on{opacity:1}
+.hrow{display:flex;align-items:center;gap:12px;padding:5px 0 5px 9px;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}
+.hrow code{margin-right:auto;font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.hrow button.done{color:var(--ok);border-color:var(--ok)}
+.kb{font:11px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:var(--bg);margin-left:6px;font-weight:400}
+.primary .kb{color:var(--card);border-color:color-mix(in srgb,var(--card) 55%,transparent);background:transparent}
+.hrow{transition:background .25s}
+.hrow.first{box-shadow:inset 3px 0 0 var(--acc)}
+.hrow.hit{background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.hrow .kb{margin:0;min-width:28px;text-align:center;flex:none}
+.seg.full{display:flex}.seg.full button{flex:1}
+.app .only-num{display:none}
+.app[data-mode="num"] .only-num{display:grid}
+.app[data-mode="num"] .only-guid{display:none}
+.seo{padding:28px 12px 48px;border-top:1px solid var(--line);margin-top:4px}
+.seo h2{font-size:20px;margin:30px 0 8px;letter-spacing:-.01em}.seo h2:first-child{margin-top:0}
+.seo h3{font-size:16px;margin:20px 0 4px}
+.seo p{max-width:70ch;line-height:1.65;margin:0 0 10px;font-size:15px}
+.seo code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--off);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.seo .tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0 14px;scrollbar-width:thin}
+.seo table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+.seo th,.seo td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.seo tr:last-child td{border-bottom:0}
+.seo th{font-size:13px;color:var(--mute);font-weight:600}
+kbd{font:12px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 6px;background:var(--bg);white-space:nowrap}
+@media (max-width:720px){
+  .kb{display:none}
+  .app{padding:10px;gap:8px}
+  .sub{display:none}
+  .layout{flex:1;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .hrow .kb.ix{display:inline-block}
+  .side{overflow:visible;gap:8px}
+  .sl span{display:none}
+  .stat{padding:4px 8px}.stat b{font-size:17px}
+  .status{padding:5px 10px}
+  .srow{padding:6px 0}
+  .sfoot{padding:8px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="app" data-mode="guid" aria-label="Generator">
+<div class="top"><div class="ttl"><h1>GUID &amp; 12-digit number generator</h1><p class="sub">Created in your browser. Nothing is sent anywhere.</p></div><button type="button" id="theme" aria-label="Toggle theme"></button></div>
+<div class="layout">
+<div class="side">
+  <div class="seg full" id="mode" role="group" aria-label="Generator type" title="Press M to switch"><button type="button" data-m="guid" class="on">GUID / UUID</button><button type="button" data-m="num">12-digit number</button></div>
+  <div class="status" id="status" role="status" aria-live="polite">Ready.</div>
+  <div class="grid">
+    <div class="stat"><b id="sCount">0</b><span>Generated</span></div>
+    <div class="stat"><b id="sVer">v4</b><span id="sVerL">Version</span></div>
+    <div class="stat"><b id="sLen">36</b><span id="sLenL">Characters</span></div>
+  </div>
+  <div class="card">
+    <div class="srow only-guid"><div class="sl"><b>Version<span class="kb">V</span></b><span>v4 random, v7 time-ordered</span></div>
+      <div class="seg" id="ver" title="Press V to switch"><button type="button" data-v="4" class="on">v4</button><button type="button" data-v="7">v7</button></div></div>
+    <div class="srow"><div class="sl"><b>Quantity<span class="kb">N</span></b><span>1 to 500</span></div>
+      <div class="mp"><button type="button" id="minus" aria-label="Fewer">−</button><input id="count" type="number" min="1" max="500" value="5" aria-label="Quantity"><button type="button" id="plus" aria-label="More">+</button></div></div>
+    <div class="srow wide only-guid"><div class="chk"><b>Format</b><label><input id="upper" type="checkbox"> Uppercase<span class="kb">U</span></label><label><input id="hyph" type="checkbox" checked> Hyphens<span class="kb">H</span></label><label><input id="brace" type="checkbox"> Braces<span class="kb">B</span></label></div></div>
+    <div class="srow wide only-num"><div class="chk"><b>Options</b><label title="No repeated numbers in a batch"><input id="nunique" type="checkbox" checked> Unique<span class="kb">U</span></label><label title="Allow numbers that start with 0"><input id="nlead" type="checkbox"> Allow leading zero<span class="kb">Z</span></label></div></div>
+    <div class="srow only-num"><div class="sl"><b>Sort<span class="kb">S</span></b><span>Order of the results</span></div><div class="seg" id="nsort"><button type="button" data-s="none" class="on">Off</button><button type="button" data-s="asc">Asc</button><button type="button" data-s="desc">Desc</button></div></div>
+    <div class="srow wide"><div class="chk"><label title="Shows a fresh GUID when you switch back to this tab. Press Enter to copy it."><input id="onfocus" type="checkbox"> Fresh value when this tab is focused<span class="kb">F</span></label></div></div>
+    <div class="sfoot"><button type="button" class="primary" id="gen">Generate and copy<span class="kb">Enter</span></button></div>
+  </div>
+</div>
+<div class="card res"><div class="res-in">
+  <div class="tog"><b>Results</b><button type="button" id="copyAll">Copy all<span class="kb">A</span></button></div>
+  <div id="out"></div>
+  <div class="fade" id="fade"></div>
+</div></div>
+</div>
+</section>
+<article class="seo" id="guide">
+<h2>Free online GUID and UUID generator</h2>
+<p>This tool creates GUIDs (also called UUIDs) instantly in your browser. Pick version 4 for fully random values or version 7 for time-ordered values, choose how many you need, and copy them with one click or one key press. It is built for developers who need fresh identifiers while testing APIs, writing seed data or debugging requests, so everything can be done from the keyboard. A second mode generates random 12-digit numbers for reference numbers and test data.</p>
+<h2>What is a GUID?</h2>
+<p>A GUID, or globally unique identifier, is a 128-bit value used to label records, files, messages and requests without asking a central system for the next number. UUID, short for universally unique identifier, is the standard name for the same format. It is written as 32 hexadecimal digits in five groups, in the pattern 8-4-4-4-12, for example <code>7c9e6679-7425-40de-944b-e07fc1f90ae7</code>.</p>
+<h2>How a version 4 GUID is built</h2>
+<p>A v4 GUID follows the layout <code>xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx</code>. The digit <code>4</code> marks the version, and <code>y</code> is always 8, 9, a or b, which marks the standard variant. Those 6 fixed bits leave 122 random bits, which is where the figure of about 5.3 x 10^36 possible values comes from.</p>
+<h2>UUID v4 compared with UUID v7</h2>
+<div class="tw"><table><thead><tr><th></th><th>UUID v4</th><th>UUID v7</th></tr></thead><tbody>
+<tr><td>Made from</td><td>Random bits only</td><td>48-bit millisecond timestamp plus random bits</td></tr>
+<tr><td>Random bits</td><td>122</td><td>74</td></tr>
+<tr><td>Sorts by creation time</td><td>No</td><td>Yes</td></tr>
+<tr><td>Reveals creation time</td><td>No</td><td>Yes</td></tr>
+<tr><td>Good for</td><td>General identifiers, request IDs, test data</td><td>Database keys on large, write-heavy tables</td></tr>
+</tbody></table></div>
+<h2>Keyboard shortcuts</h2>
+<p>Switch to this tab, press Enter, switch back and paste. These keys work anywhere on the page except inside the quantity box.</p>
+<div class="tw"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Enter</kbd></td><td>Generate a new batch and copy the first GUID</td></tr><tr><td><kbd>1 to 9</kbd></td><td>Copy the GUID in that row</td></tr><tr><td><kbd>A</kbd></td><td>Copy all GUIDs, one per line</td></tr><tr><td><kbd>U / H / B</kbd></td><td>Toggle uppercase, hyphens, braces</td></tr><tr><td><kbd>V</kbd></td><td>Switch between v4 and v7</td></tr><tr><td><kbd>M</kbd></td><td>Switch between GUID and 12-digit number mode</td></tr><tr><td><kbd>U / Z / S</kbd></td><td>In number mode: toggle unique, toggle leading zero, cycle sort order</td></tr><tr><td><kbd>N</kbd></td><td>Jump to the quantity box</td></tr><tr><td><kbd>F</kbd></td><td>Toggle a fresh GUID each time the tab is focused</td></tr></tbody></table></div>
+<h2>How to generate a GUID in code</h2>
+<div class="tw"><table><thead><tr><th>Language</th><th>Random v4 GUID</th></tr></thead><tbody><tr><td>C# / .NET</td><td><code>Guid id = Guid.NewGuid();</code></td></tr><tr><td>JavaScript</td><td><code>const id = crypto.randomUUID();</code></td></tr><tr><td>Python</td><td><code>import uuid; id = uuid.uuid4()</code></td></tr><tr><td>Java</td><td><code>UUID id = UUID.randomUUID();</code></td></tr><tr><td>Go</td><td><code>id := uuid.New() // github.com/google/uuid</code></td></tr><tr><td>PostgreSQL</td><td><code>SELECT gen_random_uuid();</code></td></tr><tr><td>SQL Server</td><td><code>SELECT NEWID();</code></td></tr></tbody></table></div>
+<p>Always use the platform's secure random source. Do not build GUIDs from <code>Math.random()</code>, because it is not designed to avoid duplicates or prediction.</p>
+<h2>Using GUIDs when testing APIs and payment gateways</h2>
+<p>Many APIs ask for a unique value on every request: an idempotency key, a correlation ID, an order or transaction reference. A fresh v4 GUID works well for all of these. Use a new one for each new operation, and send the same one again only when you are retrying that exact request, so the server can recognise the duplicate.</p>
+<h2>GUIDs as database keys</h2>
+<p>Random v4 values spread across a B-tree index, which can cause more page splits and cache misses on very large tables. This is usually fine at moderate scale. If it becomes a problem, time-ordered v7 values keep new rows together, and SQL Server offers <code>NEWSEQUENTIALID()</code> for the same reason. Store GUIDs in a native type such as <code>uuid</code> or <code>uniqueidentifier</code>, or as 16 bytes, rather than as a 36-character string. Note that MySQL's <code>UUID()</code> returns a time-based v1 value, so generate v4 values in your application.</p>
+<h2>Random 12-digit number generator</h2>
+<p>Switch to the 12-digit mode to create random 12-digit numbers, the length of many payment reference numbers, for example UPI and IMPS references. They are handy as test data for fields that take a UTR or transaction reference. By default the first digit is never zero, so every value is exactly 12 digits. Turn on Allow leading zero to use the full range from 000000000000 to 999999999999, turn on Unique to guarantee no repeats in a batch, and sort the batch ascending or descending if you need it ordered.</p>
+<p>Digits come from the browser's secure random generator (Web Crypto), and values are drawn evenly so no digit is favoured. These numbers are random test data. They do not carry a bank code, date or check digit, and they should never be used to represent real transactions.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between a GUID and a UUID?</h3><p>In practice they are the same thing. GUID is the name Microsoft uses, and UUID is the name used by the standard (RFC 9562, which replaced RFC 4122). Both are 128-bit identifiers written as 32 hexadecimal digits. In .NET, Guid.NewGuid() creates a random version 4 value.</p><h3>Is a version 4 GUID really unique?</h3><p>It is not mathematically guaranteed, but a collision is extremely unlikely. A v4 value has 122 random bits, about 5.3 x 10^36 possible values. You would need to generate roughly 2.7 quintillion of them before the chance of any duplicate reaches 50 percent, as long as they come from a cryptographically secure random source.</p><h3>Can I use a UUID as a password, token or API secret?</h3><p>No. A UUID is an identifier, not a secret. Being unique and being unguessable are different properties, and not every UUID version is random. Use a purpose-built secure token generator for passwords, session tokens, reset links and API keys.</p><h3>Should I choose UUID v4 or v7?</h3><p>Choose v4 when you want a plain random identifier that reveals nothing about when it was created. Choose v7 when you want values that sort by creation time, which helps database index locality on large, write-heavy tables.</p><h3>How many GUIDs can I generate at once?</h3><p>Up to 500 per click. You can choose v4 or v7, uppercase or lowercase, with or without hyphens, and with or without braces. Your choices are remembered in your browser.</p><h3>Does this generator store or send my GUIDs?</h3><p>No. GUIDs are created in your browser with the Web Crypto API, and nothing is uploaded or saved on a server.</p><h3>How do I copy a GUID without using the mouse?</h3><p>Press Enter to generate a new batch and copy the first GUID, then paste it where you need it. Press 1 to 9 to copy the matching row, A to copy them all, and U, H or B to toggle uppercase, hyphens and braces.</p>
+<h3>Are the random 12-digit numbers always exactly 12 digits long?</h3><p>Yes. By default the first digit is 1 to 9, so every number has exactly 12 digits. Turn on Allow leading zero to draw from the full range 000000000000 to 999999999999, in which case some numbers start with 0.</p><h3>Are the 12-digit numbers truly random?</h3><p>They come from the browser&#x27;s cryptographically secure Web Crypto generator. Values are picked with rejection sampling, so every number in the range is equally likely and no digit is favoured.</p><h3>Can I use these 12-digit numbers as real UTR or transaction numbers?</h3><p>No. They are random test data. They carry no bank code, date or check digit, so they will not match the structure some banks use for real references, and they should only be used in test or sandbox environments.</p></article>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "guid-settings-v1";
+let current = [], ver = "4", pending = false, mode = "guid", nsort = "none";
+
+function toUuid(b){
+  const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+function v4(){
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  return toUuid(b);
+}
+function v7(){
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  const ts = BigInt(Date.now());
+  for (let i = 0; i < 6; i++) b[i] = Number((ts >> BigInt(8 * (5 - i))) & 255n);
+  b[6] = (b[6] & 0x0f) | 0x70; b[8] = (b[8] & 0x3f) | 0x80;
+  return toUuid(b);
+}
+function format(id){
+  if (mode === "num") return id;
+  if (!$("hyph").checked) id = id.replace(/-/g, "");
+  if ($("upper").checked) id = id.toUpperCase();
+  if ($("brace").checked) id = `{${id}}`;
+  return id;
+}
+const noun = () => mode === "num" ? "number" : "GUID";
+const setStatus = t => { $("status").textContent = t; $("status").title = t; };
+
+// ---- 12-digit numbers: Web Crypto + rejection sampling, so every value is equally likely
+function randBelow(range){
+  const top = 1n << 64n, limit = top - (top % range), a = new BigUint64Array(1);
+  while (true){ crypto.getRandomValues(a); if (a[0] < limit) return a[0] % range; }
+}
+function genNums(n){
+  const lead = $("nlead").checked, uniq = $("nunique").checked;
+  const min = lead ? 0n : 100000000000n, range = lead ? 1000000000000n : 900000000000n;
+  const out = [], seen = new Set();
+  while (out.length < n){
+    const v = (min + randBelow(range)).toString().padStart(12, "0");
+    if (uniq && seen.has(v)) continue;
+    seen.add(v); out.push(v);
+  }
+  if (nsort === "asc") out.sort(); else if (nsort === "desc") out.sort().reverse();
+  return out;
+}
+
+// ---- saved settings (so Uppercase etc. stay as you left them)
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({
+    ver, count: clampCount(), upper: $("upper").checked, hyph: $("hyph").checked,
+    brace: $("brace").checked, onfocus: $("onfocus").checked,
+    mode, nsort, nunique: $("nunique").checked, nlead: $("nlead").checked })); } catch (e) {}
+}
+function restore(){
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (s.ver === "4" || s.ver === "7") ver = s.ver;
+    if (s.count) $("count").value = s.count;
+    if ("upper" in s) $("upper").checked = !!s.upper;
+    if ("hyph" in s) $("hyph").checked = !!s.hyph;
+    if ("brace" in s) $("brace").checked = !!s.brace;
+    if ("onfocus" in s) $("onfocus").checked = !!s.onfocus;
+    if (s.mode === "guid" || s.mode === "num") mode = s.mode;
+    if (["none","asc","desc"].includes(s.nsort)) nsort = s.nsort;
+    if ("nunique" in s) $("nunique").checked = !!s.nunique;
+    if ("nlead" in s) $("nlead").checked = !!s.nlead;
+  } catch (e) {}
+  document.querySelectorAll("#ver button").forEach(x => x.classList.toggle("on", x.dataset.v === ver));
+  paintMode();
+}
+
+// ---- copy
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    try {
+      const t = document.createElement("textarea");
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      const ok = document.execCommand("copy"); t.remove(); return ok;
+    } catch (e2) { return false; }
+  }
+}
+async function copyRow(i, fresh){
+  if (!current[i]) return;
+  const text = format(current[i]);
+  const ok = await copyText(text);
+  const row = $("out").children[i];
+  if (ok && row){
+    row.classList.add("hit"); setTimeout(() => row.classList.remove("hit"), 600);
+    const btn = row.querySelector("button");
+    btn.textContent = "Copied"; btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1200);
+  }
+  setStatus(ok
+    ? `${fresh ? `Generated ${current.length}. ` : ""}Copied #${i + 1}: ${text}`
+    : "Could not copy automatically. Press Enter again or click Copy.");
+}
+async function copyAll(){
+  if (!current.length) return;
+  const ok = await copyText(current.map(format).join("\n"));
+  setStatus(ok ? `Copied all ${current.length} ${noun()}${current.length > 1 ? "s" : ""}.` : "Could not copy. Click Copy all.");
+}
+
+// ---- render / generate
+function render(){
+  const box = $("out"); box.textContent = "";
+  current.forEach((id, i) => {
+    const row = document.createElement("div"); row.className = "hrow" + (i === 0 ? " first" : "");
+    const k = document.createElement("span"); k.className = "kb ix"; k.textContent = i + 1; row.append(k);
+    const c = document.createElement("code"); c.textContent = format(id);
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Copy";
+    b.onclick = () => copyRow(i, false);
+    row.append(c, b); box.append(row);
+  });
+  $("sCount").textContent = current.length;
+  if (mode === "num"){
+    $("sVerL").textContent = "Unique"; $("sVer").textContent = $("nunique").checked ? "Yes" : "No";
+    $("sLenL").textContent = "Digits"; $("sLen").textContent = 12;
+  } else {
+    $("sVerL").textContent = "Version"; $("sVer").textContent = "v" + ver;
+    $("sLenL").textContent = "Characters"; $("sLen").textContent = current.length ? format(current[0]).length : 0;
+  }
+  requestAnimationFrame(updateFade);
+}
+// shows the bottom fade only while more GUIDs are hidden below
+function updateFade(){
+  const o = $("out");
+  $("fade").classList.toggle("on", o.scrollHeight - o.scrollTop - o.clientHeight > 2);
+}
+function clampCount(){
+  const n = Math.min(500, Math.max(1, parseInt($("count").value, 10) || 1));
+  $("count").value = n; return n;
+}
+function generate(copy){
+  pending = false;
+  const n = clampCount();
+  const fn = ver === "7" ? v7 : v4;
+  current = mode === "num" ? genNums(n) : Array.from({length: n}, fn);
+  render(); save();
+  if (copy) copyRow(0, true);
+  else setStatus(mode === "num" ? `Generated ${n} twelve-digit number${n > 1 ? "s" : ""}.` : `Generated ${n} v${ver} GUID${n > 1 ? "s" : ""}.`);
+}
+// Enter / Generate: copies the GUID already prepared on tab focus, otherwise makes a new batch and copies #1
+function enterAction(){
+  if (pending){ pending = false; copyRow(0, false); }
+  else generate(true);
+}
+function formatChanged(){ render(); save(); setStatus("Format updated. Press Enter to generate and copy."); }
+function setVersion(v){
+  ver = v;
+  document.querySelectorAll("#ver button").forEach(x => x.classList.toggle("on", x.dataset.v === v));
+  generate(false);
+}
+function toggle(id){ const el = $(id); el.checked = !el.checked; el.dispatchEvent(new Event("change")); }
+
+$("out").addEventListener("scroll", updateFade, {passive: true});
+window.addEventListener("resize", updateFade);
+if (window.ResizeObserver) new ResizeObserver(updateFade).observe($("out"));
+
+function paintMode(){
+  $("mode").closest(".app").dataset.mode = mode;
+  document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x.dataset.m === mode));
+  document.querySelectorAll("#nsort button").forEach(x => x.classList.toggle("on", x.dataset.s === nsort));
+}
+function setMode(m){
+  mode = m; paintMode(); generate(false);
+  setStatus(`${m === "num" ? "12-digit numbers" : "GUIDs"} ready. Press Enter to generate and copy the first one.`);
+}
+function setSort(v){ nsort = v; paintMode(); generate(false); }
+function cycleSort(){ setSort(nsort === "none" ? "asc" : nsort === "asc" ? "desc" : "none"); }
+
+// ---- wiring
+document.querySelectorAll("#ver button").forEach(b => b.onclick = () => setVersion(b.dataset.v));
+$("minus").onclick = () => { $("count").value = clampCount() - 1; clampCount(); save(); };
+$("plus").onclick = () => { $("count").value = clampCount() + 1; clampCount(); save(); };
+$("count").onchange = () => { clampCount(); save(); };
+$("gen").onclick = enterAction;
+$("copyAll").onclick = copyAll;
+["upper","hyph","brace"].forEach(id => $(id).onchange = formatChanged);
+["nunique","nlead"].forEach(id => $(id).onchange = () => generate(false));
+document.querySelectorAll("#mode button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+document.querySelectorAll("#nsort button").forEach(b => b.onclick = () => setSort(b.dataset.s));
+$("onfocus").onchange = () => { save(); setStatus($("onfocus").checked ? "A fresh value will be ready each time you switch to this tab." : "Tab-focus refresh is off."); };
+
+// ---- keyboard: everything works without the mouse
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, k = e.key, low = k.toLowerCase();
+  if (t.tagName === "BUTTON" && (k === "Enter" || k === " ")) return;
+  if (k === "Enter"){ e.preventDefault(); enterAction(); return; }
+  if (t.matches && t.matches("input[type=number]")){
+    if (k === "Escape"){ t.blur(); }
+    return;
+  }
+  if (/^[1-9]$/.test(k)){ e.preventDefault(); copyRow(+k - 1, false); return; }
+  const guidKeys = {u: () => toggle("upper"), h: () => toggle("hyph"), b: () => toggle("brace"), v: () => setVersion(ver === "4" ? "7" : "4")};
+  const numKeys = {u: () => toggle("nunique"), z: () => toggle("nlead"), s: cycleSort};
+  const map = {
+    f: () => toggle("onfocus"), a: copyAll, m: () => setMode(mode === "guid" ? "num" : "guid"),
+    n: () => { $("count").focus(); $("count").select(); },
+    ...(mode === "num" ? numKeys : guidKeys)
+  };
+  if (map[low]){ e.preventDefault(); map[low](); }
+});
+
+// ---- optional: show a fresh GUID when you switch back to this tab (no clipboard access, so no browser prompt)
+window.addEventListener("focus", () => {
+  if (!$("onfocus").checked) return;
+  generate(false); pending = true;
+  setStatus(`Fresh ${noun()} ready: ${format(current[0])}. Press Enter to copy it.`);
+});
+
+// ---- theme
+const sun = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function isDark(){
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+}
+function paintTheme(){ $("theme").innerHTML = isDark() ? sun : moon; }
+try { const s = localStorage.getItem("guid-theme"); if (s) document.documentElement.dataset.theme = s; } catch (e) {}
+$("theme").onclick = () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("guid-theme", next); } catch (e) {}
+  paintTheme();
+};
+
+restore(); paintTheme(); generate(false);
+setStatus(`Ready. Press Enter to generate and copy the first ${noun()}.`);
+</script>
+</body>
+</html>
